@@ -110,6 +110,21 @@ footer a{color:#d7e1ea;font-weight:700;padding:6px 2px;display:inline-block}
 .cp .app i{display:flex;align-items:center;justify-content:center;height:46px;border-radius:12px;font-style:normal;font-size:1.25rem;margin-bottom:5px;color:#fff}
 .cp .cap{color:var(--mut);font-size:.85rem;font-weight:700;text-align:center;margin-top:10px}
 @media(prefers-reduced-motion:reduce){.ind i,.needle{animation:none}.ind i{background:#ffb703}}
+.guide{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.guide summary{list-style:none;cursor:pointer;padding:18px;min-height:56px;display:flex;align-items:center;gap:12px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary .t{font-weight:800;font-size:1.05rem;line-height:1.25}
+.guide summary .m{display:block;color:var(--mut);font-weight:600;font-size:.88rem;margin-top:2px}
+.guide summary .plus{margin-left:auto;flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:1.2rem;display:flex;align-items:center;justify-content:center}
+.guide[open] summary .plus{transform:rotate(45deg)}
+.guide .body{padding:2px 18px 18px;color:#dde6ee}
+.guide .body p{color:var(--mut);margin:8px 0}
+.guide .body p b,.guide .body li b{color:#fff}
+.guide ol{margin:10px 0 10px 20px}
+.guide ol li{padding:5px 0;color:#dde6ee}
+.guide code{display:inline-block;background:#0d1015;border:1px solid var(--line);border-radius:8px;padding:2px 9px;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;color:var(--amber);word-break:break-all}
+.guide .warn{background:rgba(255,183,3,.1);border:1px solid rgba(255,183,3,.45);border-radius:12px;padding:12px 14px;margin-top:14px;color:#ffe1a1;font-size:.94rem}
+.guide .tool{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:.85rem;font-weight:700;margin:2px 6px 2px 0;color:#d7e1ea}
 @media(max-width:520px){.grid{grid-template-columns:1fr 1fr}.model .name{font-size:1.08rem}}
 </style>
 </head>
@@ -124,6 +139,7 @@ footer a{color:#d7e1ea;font-weight:700;padding:6px 2px;display:inline-block}
       <a class="btn btn-wa" href="https://wa.me/212609464613?text=Salut%20Coding%20Vag%2C%20je%20veux%20des%20infos%20sur%20le%20coding%20de%20ma%20voiture." target="_blank" rel="noopener">💬 WhatsApp</a>
       <a class="btn btn-call" href="tel:+212609464613">📞 0609 464 613</a>
       <a class="btn btn-ghost" href="#modeles">Choisir ma voiture ↓</a>
+      <a class="btn btn-ghost" href="#guides">📖 Guides / شرحات</a>
     </div>
     <div class="info-strip">
       <span>🕘 <b>Tous les jours 9h – 20h</b></span>
@@ -151,6 +167,120 @@ footer a{color:#d7e1ea;font-weight:700;padding:6px 2px;display:inline-block}
   <div class="grid" id="grid"></div>
   <p class="empty" id="empty" hidden>Modèle pas dans la liste ? Écrivez-nous sur WhatsApp, on vous dit ce qui est possible sur votre voiture.</p>
   <div class="detail" id="detail" aria-live="polite"></div>
+</section>
+<section id="guides">
+  <h2>Guides / شرحات</h2>
+  <p class="sub">شرحات بسيطة خطوة بخطوة على الكوداج: شنو خاصك، فين تدخل، وشنو تبدل. اضغط على أي شرح باش يتحل. <span class="ar" dir="rtl" lang="ar">إلا ما كنتش متأكد، ما تبدل والو وسولنا في WhatsApp قبل.</span></p>
+
+  <details class="guide">
+    <summary><span><span class="t">🏁 Audi — RS / S Sport Layout (Virtual Cockpit)</span><span class="m">A3 8V, TT 8S, Q2 · 2016 – 2020 · خاص يكون Virtual Cockpit</span></span><span class="plus">+</span></summary>
+    <div class="body">
+      <span class="tool">🛠️ OBDeleven (App)</span><span class="tool">🛠️ VCDS / ODIS (Hex)</span>
+      <p><b>الطريقة السهلة بـOBDeleven:</b></p>
+      <ol>
+        <li>في موديلات <b>2019 والجديد: حل الكابو</b> قبل ما تبدا، بلا بيه الكوداج ما كيتقبلش.</li>
+        <li>وصل OBDeleven وافتح التطبيق، الكونطاكت محلول.</li>
+        <li>دخل لـ<b>Apps</b> وقلب على <b>Sport Layout</b> ولا <b>Audi Sport Layout</b>.</li>
+        <li>اختار <b>RS</b> واضغط <b>Activate</b> (كيطلب credits).</li>
+        <li>الطابلو غادي يعاود يتشعل. من بعد دير <b>Full Scan</b> وامسح الأعطال.</li>
+        <li>من الفولون، دخل لإعدادات الطابلو واختار الـlayout الجديد.</li>
+      </ol>
+      <p><b>الطريقة بالـHex (بلا credits، خاص VCDS ولا ODIS ولا OBDeleven Pro):</b></p>
+      <ol>
+        <li>دخل لـ<b>Module 17 (Instruments / Dashboard)</b>.</li>
+        <li>دير Login / Security Access: <code>20103</code></li>
+        <li>في Hex-Service صيفط: <code>3D 14 03 00 3C 09 01 03</code> ← هادا RS Layout</li>
+        <li>بغيتي S Layout بلاصة RS؟ صيفط: <code>3D 14 03 00 3C 09 01 01</code></li>
+        <li>صيفط كود إعادة تشغيل الطابلو: <code>11 02</code></li>
+        <li>دير Full Scan وامسح الأعطال ديال التواصل إلا بانو.</li>
+      </ol>
+      <p>ملاحظة: في الديزل، الـRPM يقدر يبان ناقص شوية، وعداد الـboost يقدر ما يخدمش في بعض الموديلات. إلا كان الطابلو عادي ماشي Virtual Cockpit، ما غاديش يتفعل بالكوداج.</p>
+      <div class="warn">⚠️ قبل ما تبدا: <b>حفظ الكوداج الأصلي</b> (backup) ووصل <b>شارجور بالباتري</b>. الكود الغلط يقدر يخسر الطابلو.</div>
+    </div>
+  </details>
+
+  <details class="guide">
+    <summary><span><span class="t">🎛️ Needle Sweep — بالاياج الإبر عند التشغيل</span><span class="m">Golf, Leon, Octavia, Ibiza, A3… أغلب موديلات VAG من 2014</span></span><span class="plus">+</span></summary>
+    <div class="body">
+      <span class="tool">🛠️ OBDeleven</span><span class="tool">🛠️ VCDS</span>
+      <p>الإبر ديال السرعة والـRPM كيدورو حتى للآخر ويرجعو ملي كتشعل الكونطاكت (staging).</p>
+      <ol>
+        <li>دخل لـ<b>Module 17 (Instruments)</b>.</li>
+        <li>دخل لـ<b>Adaptation</b> وقلب على <b>Staging</b> ولا <b>Indicator celebration</b>.</li>
+        <li>بدل القيمة من <b>not active</b> لـ<b>active</b> واحفظ.</li>
+        <li>طفي الكونطاكت وعاود شعلو: غادي تشوف الإبر كيديرو البالاياج.</li>
+      </ol>
+      <p>بـOBDeleven كاينة حتى App جاهزة سميتها <b>Needle Sweep</b> في Apps.</p>
+      <div class="warn">⚠️ حفظ الكوداج الأصلي قبل أي تبديل، ووصل الشارجور بالباتري إلا كانت ضعيفة.</div>
+    </div>
+  </details>
+
+  <details class="guide">
+    <summary><span><span class="t">💡 Coming Home / Leaving Home — الضو عند الفتح والغلق</span><span class="m">VW, Audi, Skoda, Seat, Cupra · من 2014</span></span><span class="plus">+</span></summary>
+    <div class="body">
+      <span class="tool">🛠️ OBDeleven</span><span class="tool">🛠️ VCDS</span>
+      <p>الأضواء كتشعل بوحدها ملي كتحل الطنوبيل بالتيليكوموند، وكتبقى شاعلة شوية ملي كتغلقها باش تضوي ليك الطريق.</p>
+      <ol>
+        <li>دخل لـ<b>Module 09 (Central Electrics)</b>.</li>
+        <li>في <b>Adaptation</b> قلب على <b>Coming Home</b> و<b>Leaving Home</b>.</li>
+        <li>فعلهم واختار المدة (مثلاً 20 حتى 30 ثانية).</li>
+        <li>اختار واش يخدمو بالضو الرئيسي ولا بأضواء الضباب (fog lights).</li>
+        <li>احفظ وجرب بالتيليكوموند في الليل.</li>
+      </ol>
+      <p>في بعض الموديلات خاص يكون عندك capteur ديال الضو (AUTO) باش يخدم مزيان.</p>
+      <div class="warn">⚠️ حفظ الكوداج الأصلي قبل ما تبدل أي قيمة في Module 09.</div>
+    </div>
+  </details>
+
+  <details class="guide">
+    <summary><span><span class="t">🪞 Mirror Dip — المرآة كتنزل في المارش أريير</span><span class="m">Golf, Leon, Octavia, A3, Tiguan… مرايات كهربائية</span></span><span class="plus">+</span></summary>
+    <div class="body">
+      <span class="tool">🛠️ OBDeleven</span><span class="tool">🛠️ VCDS</span>
+      <p>مرآة الراكب كتنزل بوحدها ملي كتدير المارش أريير باش تشوف الرصيف، وكترجع لبلاصتها ملي كتقدم.</p>
+      <ol>
+        <li>دخل لـ<b>Module 52 (باب الراكب)</b> وفعل <b>Memory mirror</b> / <b>Mirror lowering</b> في Coding.</li>
+        <li>دخل لـ<b>Module 09</b> ← Adaptation ← فعل <b>Reverse mirror dip</b>.</li>
+        <li>احفظ، من بعد حط بوطون المرايات على جهة الراكب (R).</li>
+        <li>دير المارش أريير: المرآة غادي تنزل. عدلها بالبوطون للوضعية اللي بغيتي، هاديك هي اللي غادي تحفظ.</li>
+      </ol>
+      <p>إلا ما رجعاتش المرآة لبلاصتها مزيان، غالباً المحرك ديال المرآة ما عندوش ذاكرة (memory) — في هاد الحالة الخيار ما كيخدمش كامل.</p>
+      <div class="warn">⚠️ حفظ الكوداج الأصلي ديال Module 52 و09 قبل التبديل.</div>
+    </div>
+  </details>
+
+  <details class="guide">
+    <summary><span><span class="t">📱 CarPlay &amp; Android Auto — التفعيل</span><span class="m">Golf 7/7.5, Leon, Octavia, A3… وحدة MIB2</span></span><span class="plus">+</span></summary>
+    <div class="body">
+      <span class="tool">🛠️ فحص الوحدة أولاً</span><span class="tool">🛠️ تفعيل عند مختص</span>
+      <p>قبل أي حاجة، خاصك تعرف نوع الوحدة (head unit) اللي عندك، حيت كل وحدة عندها طريقتها:</p>
+      <ol>
+        <li>في الشاشة: <b>Menu ← Réglages ← Informations système</b>، وصور رقم النسخة (مثلاً MST2 ولا MHI2).</li>
+        <li>إلا كانت الوحدة <b>MIB2</b> وكتدعم CarPlay، التفعيل كيكون بالبرمجة بلا ما تبدل الشاشة.</li>
+        <li>إلا كانت <b>MIB1</b> ولا وحدة بسيطة، غالباً خاص تبدل الوحدة ولا يتزاد module.</li>
+        <li>تأكد حتى من <b>prise USB</b>: بعض الموديلات خاصها USB خاص بـCarPlay.</li>
+      </ol>
+      <p>الثمن عندنا ابتداءً من <b>350 MAD</b> إلا كانت الوحدة كتدعم. صيفط لينا تصويرة ديال معلومات النظام في WhatsApp ونقولو ليك شنو ممكن في طنوبيلك بالضبط.</p>
+      <div class="warn">⚠️ ما تثبت حتى ملف (patch) قبل ما تتأكد من نوع الوحدة والفيرموير بالضبط — الملف الغلط يقدر يخسر الوحدة كاملة.</div>
+    </div>
+  </details>
+
+  <details class="guide">
+    <summary><span><span class="t">✨ Dynamic Indicators — الكلينيوتان الديفيلي</span><span class="m">Golf 7.5, Leon, A3, Octavia… أضواء LED متوافقة</span></span><span class="plus">+</span></summary>
+    <div class="body">
+      <span class="tool">🛠️ OBDeleven</span><span class="tool">🛠️ VCDS</span>
+      <p>الكلينيوتان كيضوي بالتدريج من الداخل للخارج، بحال الموديلات الجديدة.</p>
+      <ol>
+        <li>تأكد أولاً بلي الأضواء ديالك <b>LED وكتدعم الديفيلي</b> — بالكوداج بوحدو ما كيتصاوبش في أضواء عادية.</li>
+        <li>دخل لـ<b>Module 09 (Central Electrics)</b> ← Adaptation.</li>
+        <li>قلب على قنوات الكلينيوتان (Leuchte) وبدل نوع الإشارة لـ<b>dynamic / scrolling</b> حسب الموديل.</li>
+        <li>احفظ وجرب الكلينيوتان والرباعي (hazard).</li>
+      </ol>
+      <p>إلا كانت الأضواء ما كتدعمش، الحل هو تبديل الأضواء بوحدات LED أصلية + كوداج. سولنا على الموديل ديالك ونقولو ليك شنو خاصك.</p>
+      <div class="warn">⚠️ قنوات Leuchte حساسة: حفظ الكوداج الأصلي كامل قبل ما تمس أي قناة.</div>
+    </div>
+  </details>
+
+  <p class="sub" style="margin-top:4px">بغيتي نفعلو ليك هاد الخيارات بلا ما تخاطر؟ <a href="https://wa.me/212609464613?text=Salut%20Coding%20Vag%2C%20je%20veux%20activer%20une%20option%20vue%20dans%20les%20guides." target="_blank" rel="noopener" style="color:var(--green);font-weight:800">صيفط لينا في WhatsApp ←</a> كنتنقلو عندك في مراكش، كل نهار 9h–20h.</p>
 </section>
 <section>
   <h2>Comment ça marche</h2>
